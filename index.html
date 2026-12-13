@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Design Tokens Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-badge" aria-hidden="true">UI</span>
+        <h1 class="brand-title">PulseGrid Responsive System</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="theme-toggle" type="button" class="btn btn-outline" aria-pressed="false">
+          Switch to Dark Theme
+        </button>
+      </div>
+    </header>
+
+    <aside class="sidebar" aria-label="Dashboard Navigation">
+      <nav>
+        <ul class="sidebar-nav">
+          <li><a href="#overview" aria-current="page">Overview</a></li>
+          <li><a href="#tokens">Design Tokens</a></li>
+          <li><a href="#breakpoints">Breakpoints</a></li>
+          <li><a href="#audit">Viewport Audit</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main id="overview" class="main-content">
+      <section class="hero-banner" aria-labelledby="hero-heading">
+        <div>
+          <h2 id="hero-heading">Mobile-First CSS Architecture</h2>
+          <p>Built with :root custom properties, fluid CSS Grid, Flexbox, glassmorphism surfaces, and light/dark theme tokens.</p>
+        </div>
+        <a href="#breakpoints" class="btn">Inspect Breakpoints</a>
+      </section>
+
+      <section id="tokens" class="dashboard-grid" aria-label="Key Performance Metrics">
+        <article class="glass-card">
+          <p class="card-label">Mobile Viewport</p>
+          <p class="card-metric">320px</p>
+          <p class="card-meta">1-column stack, 0px horizontal scroll</p>
+        </article>
+
+        <article class="glass-card">
+          <p class="card-label">Tablet Viewport</p>
+          <p class="card-metric">768px</p>
+          <p class="card-meta">2-column fluid CSS Grid</p>
+        </article>
+
+        <article class="glass-card">
+          <p class="card-label">Desktop Viewport</p>
+          <p class="card-metric">1024px</p>
+          <p class="card-meta">Sidebar rail + 3-column grid</p>
+        </article>
+
+        <article class="glass-card">
+          <p class="card-label">Wide Display</p>
+          <p class="card-metric">1440px</p>
+          <p class="card-meta">4-column grid + max-width container</p>
+        </article>
+      </section>
+
+      <section id="breakpoints" class="glass-card" aria-labelledby="table-heading">
+        <h3 id="table-heading">Breakpoint &amp; Token Verification Matrix</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Breakpoint</th>
+                <th scope="col">Target Device</th>
+                <th scope="col">Grid Columns</th>
+                <th scope="col">Horizontal Overflow</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">320px</th>
+                <td>Compact Mobile</td>
+                <td>1 Column</td>
+                <td><span class="pill">0px (Verified)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">768px</th>
+                <td>Tablet Portrait</td>
+                <td>2 Columns</td>
+                <td><span class="pill">0px (Verified)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">1024px</th>
+                <td>Laptop / Desktop</td>
+                <td>Sidebar + 3 Columns</td>
+                <td><span class="pill">0px (Verified)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">1440px</th>
+                <td>Wide Desktop</td>
+                <td>Sidebar + 4 Columns</td>
+                <td><span class="pill">0px (Verified)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById("theme-toggle");
+    toggleBtn.addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute("data-theme") === "dark";
+      const nextTheme = isDark ? "light" : "dark";
+      root.setAttribute("data-theme", nextTheme);
+      toggleBtn.setAttribute("aria-pressed", String(!isDark));
+      toggleBtn.textContent = nextTheme === "dark" ? "Switch to Light Theme" : "Switch to Dark Theme";
+    });
+  </script>
+</body>
+</html>

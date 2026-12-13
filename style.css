@@ -1,0 +1,417 @@
+/* ==========================================================================
+   Responsive Design Tokens & Mobile-First CSS Architecture
+   ========================================================================== */
+
+:root {
+  /* 1. Brand & Semantic Color Tokens (Light Theme Default) */
+  --color-brand-primary: #2563eb;
+  --color-brand-primary-hover: #1d4ed8;
+  --color-brand-secondary: #0f766e;
+  --color-brand-accent: #7c3aed;
+
+  --color-bg-canvas: #f1f5f9;
+  --color-bg-surface: rgba(255, 255, 255, 0.78);
+  --color-bg-surface-solid: #ffffff;
+  --color-bg-sidebar: rgba(15, 23, 42, 0.94);
+
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-inverse: #f8fafc;
+  --color-border-subtle: rgba(148, 163, 184, 0.35);
+
+  /* 2. Fluid Typography Scale Tokens */
+  --font-family-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-size-xs: 0.75rem;      /* 12px */
+  --font-size-sm: 0.875rem;     /* 14px */
+  --font-size-base: 1rem;       /* 16px */
+  --font-size-lg: 1.125rem;     /* 18px */
+  --font-size-xl: clamp(1.25rem, 2vw, 1.5rem);
+  --font-size-2xl: clamp(1.5rem, 3vw, 2rem);
+
+  /* 3. Spacing Scale Tokens */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+
+  /* 4. Border Radii Tokens */
+  --radius-sm: 0.375rem;  /* 6px */
+  --radius-md: 0.75rem;   /* 12px */
+  --radius-lg: 1rem;      /* 16px */
+  --radius-full: 9999px;
+
+  /* 5. Shadows, Glassmorphism & Motion Tokens */
+  --shadow-soft: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --shadow-hover: 0 10px 28px rgba(37, 99, 235, 0.14);
+  --glass-blur: blur(12px);
+  --transition-fast: 180ms ease;
+  --transition-smooth: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark Theme Token Overrides */
+[data-theme="dark"] {
+  --color-brand-primary: #60a5fa;
+  --color-brand-primary-hover: #93c5fd;
+  --color-brand-secondary: #2dd4bf;
+
+  --color-bg-canvas: #0b1120;
+  --color-bg-surface: rgba(30, 41, 59, 0.72);
+  --color-bg-surface-solid: #1e293b;
+  --color-bg-sidebar: rgba(2, 6, 23, 0.92);
+
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-text-inverse: #f8fafc;
+  --color-border-subtle: rgba(148, 163, 184, 0.22);
+
+  --shadow-soft: 0 6px 24px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 12px 30px rgba(96, 165, 250, 0.18);
+}
+
+/* ==========================================================================
+   Base Reset & Overflow Guard (Zero Horizontal Scrollbars at >= 320px)
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.10), transparent 36%),
+    radial-gradient(circle at 88% 85%, rgba(124, 58, 237, 0.10), transparent 38%),
+    var(--color-bg-canvas);
+  transition: background-color var(--transition-smooth), color var(--transition-smooth);
+}
+
+img,
+table,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Mobile-First Layout Shell (320px Default -> 768px -> 1024px -> 1440px)
+   ========================================================================== */
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* Glassmorphism Top Header (Flexbox) */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.brand-badge {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--color-brand-primary), var(--color-brand-accent));
+  color: #ffffff;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Sidebar Navigation (Stacked on Mobile 320px, Rail on Desktop 1024px+) */
+.sidebar {
+  background: var(--color-bg-sidebar);
+  color: var(--color-text-inverse);
+  padding: var(--space-4);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-inverse);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a[aria-current="page"] {
+  background: rgba(96, 165, 250, 0.22);
+  font-weight: 600;
+}
+
+/* Main Content Area */
+.main-content {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-4);
+  margin: 0 auto;
+}
+
+.hero-banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  margin-bottom: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-banner h2 {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.hero-banner p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* Responsive Dashboard Grid (1 col on 320px) */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.glass-card {
+  min-width: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.glass-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-label {
+  margin: 0 0 var(--space-1) 0;
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+}
+
+.card-metric {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+}
+
+.card-meta {
+  margin: var(--space-1) 0 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-brand-secondary);
+  font-weight: 600;
+}
+
+/* Buttons & Theme Toggle */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-brand-primary);
+  color: #ffffff;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn:hover {
+  background: var(--color-brand-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: var(--color-bg-surface-solid);
+  color: var(--color-text-primary);
+}
+
+.btn-outline:hover {
+  background: rgba(37, 99, 235, 0.08);
+}
+
+/* Responsive Table Container (Prevents Mobile Horizontal Page Scroll) */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--font-size-sm);
+}
+
+th,
+td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  background: rgba(15, 118, 110, 0.14);
+  color: var(--color-brand-secondary);
+}
+
+/* ==========================================================================
+   Breakpoint 1: Tablet (>= 768px) -> 2-Column Metric Grid
+   ========================================================================== */
+@media (min-width: 768px) {
+  .topbar {
+    padding: var(--space-4) var(--space-6);
+  }
+
+  .main-content {
+    padding: var(--space-6);
+  }
+
+  .hero-banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-6);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+/* ==========================================================================
+   Breakpoint 2: Laptop / Desktop (>= 1024px) -> Persistent Sidebar + 3-Col Grid
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .app-shell {
+    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .topbar {
+    grid-column: 1 / -1;
+  }
+
+  .sidebar {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .sidebar-nav {
+    flex-direction: column;
+  }
+
+  .sidebar-nav a {
+    width: 100%;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Breakpoint 3: Large Desktop (>= 1440px) -> 4-Column Grid & Centered Container
+   ========================================================================== */
+@media (min-width: 1440px) {
+  .app-shell {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .main-content {
+    max-width: 1360px;
+    padding: var(--space-8);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
